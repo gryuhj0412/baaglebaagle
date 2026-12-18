@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>baaglebaagle — 제품 아카이브 카탈로그</title>
+  <meta name="description" content="자동핀, 바나나핀, 집게핀, 리본테이프, 헤어 액세서리 등 22종의 디자인 제품 사진과 상세 사양을 한눈에 살펴볼 수 있는 아카이브 카탈로그입니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#/" class="brand-mark" aria-label="baaglebaagle 홈으로 이동">
+        <span class="brand-name">baaglebaagle</span>
+        <span class="brand-sub">Hair Accessory Archive</span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="#/" class="header-link" data-nav="catalog">전체 제품</a>
+        <a href="#/category/lighting" class="header-link" data-nav="lighting">자동핀</a>
+        <a href="#/category/audio-tech" class="header-link" data-nav="audio-tech">바나나핀</a>
+        <a href="#/category/desk" class="header-link" data-nav="desk">집게핀</a>
+        <a href="#/category/living" class="header-link" data-nav="living">리본테이프</a>
+        <a href="#/category/hair" class="header-link" data-nav="hair">헤어</a>
+        <span class="header-badge" id="headerCountBadge">22 OBJECTS</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">baaglebaagle</div>
+        <p class="footer-copy">일상의 비례와 소재의 본질에 집중한 22가지 오브제 아카이브 카탈로그</p>
+      </div>
+      <div class="footer-meta">
+        <div>본 사이트는 제품 전시 및 상세 정보 열람 전용 카탈로그입니다.</div>
+        <div>© 2026 baaglebaagle. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Image Zoom Lightbox -->
+  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="제품 이미지 확대 보기">
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">×</button>
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
