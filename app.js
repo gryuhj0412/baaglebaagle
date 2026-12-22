@@ -65,12 +65,16 @@
   }
 
   function renderProductCard(product) {
+    const MAX_DOTS = 5;
     const swatchesHtml = product.finishes
+      .slice(0, MAX_DOTS)
       .map(
         (f) =>
           `<span class="swatch-dot" style="background-color:${escapeHtml(f.hex)}" title="${escapeHtml(f.name)}"></span>`
       )
-      .join('');
+      .join('') + (product.finishes.length > MAX_DOTS
+        ? `<span class="swatch-more">+${product.finishes.length - MAX_DOTS}</span>`
+        : '');
 
     return `
       <a href="#/product/${escapeHtml(product.id)}" class="product-card" data-product-id="${escapeHtml(product.id)}">
@@ -274,8 +278,6 @@
     }
 
     const product = products[idx];
-    const prevProduct = products[(idx - 1 + products.length) % products.length];
-    const nextProduct = products[(idx + 1) % products.length];
     const relatedProducts = products
       .filter((p) => p.id !== product.id && p.category === product.category)
       .concat(products.filter((p) => p.id !== product.id && p.category !== product.category))
@@ -354,7 +356,7 @@
 
               <div class="detail-block">
                 <h2 class="detail-block-title">Color &amp; Material Finish</h2>
-                <div class="finish-selector" id="finishSelector">
+                <div class="finish-selector${product.finishCols ? ' is-grid' : ''}${product.finishCols > 4 ? ' is-dense' : ''}" id="finishSelector"${product.finishCols ? ` style="--cols:${product.finishCols};--cols-m:${Math.min(product.finishCols, product.finishCols > 4 ? 3 : product.finishCols)}"` : ''}>
                   ${finishesHtml}
                 </div>
               </div>
@@ -374,17 +376,6 @@
               </div>
             </div>
           </div>
-
-          <nav class="detail-pager" aria-label="이전 및 다음 제품">
-            <a href="#/product/${escapeHtml(prevProduct.id)}" class="pager-link">
-              <span class="pager-dir">← Previous</span>
-              <span class="pager-name">${escapeHtml(prevProduct.name)}</span>
-            </a>
-            <a href="#/product/${escapeHtml(nextProduct.id)}" class="pager-link is-next">
-              <span class="pager-dir">Next →</span>
-              <span class="pager-name">${escapeHtml(nextProduct.name)}</span>
-            </a>
-          </nav>
 
           <section class="related-section">
             <div class="related-header">

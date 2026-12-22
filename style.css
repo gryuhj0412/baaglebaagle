@@ -1318,3 +1318,43 @@ img {
   user-select: none;
   -webkit-user-select: none;
 }
+
+.swatch-more {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  margin-left: 2px;
+}
+
+/* 색상 옵션: 사진의 배열(열 수)에 맞춰 줄 맞춤 */
+.finish-selector.is-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 8px;
+}
+.finish-selector.is-grid .finish-chip {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  justify-content: flex-start;
+  gap: 7px;
+  text-align: left;
+}
+.finish-selector.is-grid .finish-chip .finish-swatch {
+  flex: 0 0 14px;
+}
+.finish-selector.is-grid .finish-chip span:last-child {
+  min-width: 0;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+.finish-selector.is-dense .finish-chip {
+  padding: 7px 6px;
+  gap: 5px;
+  font-size: 11.5px;
+}
+@media (max-width: 640px) {
+  .finish-selector.is-grid {
+    grid-template-columns: repeat(var(--cols-m), minmax(0, 1fr));
+  }
+}
