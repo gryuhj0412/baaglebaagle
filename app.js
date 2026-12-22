@@ -11,10 +11,8 @@
   const countBadge = document.getElementById('headerCountBadge');
 
   const products = window.PRODUCTS || [];
-  const categories = window.CATALOG_CATEGORIES || [];
 
   const state = {
-    category: 'all',
     search: ''
   };
 
@@ -31,22 +29,14 @@
       .replace(/'/g, '&#39;');
   }
 
-  function getCategoryCount(catId) {
-    if (catId === 'all') return products.length;
-    return products.filter((item) => item.category === catId).length;
-  }
-
   function getFilteredProducts() {
     const query = state.search.trim().toLowerCase();
     return products.filter((item) => {
-      const matchCategory = state.category === 'all' || item.category === state.category;
-      if (!matchCategory) return false;
       if (!query) return true;
 
       const haystack = [
         item.name,
         item.enName,
-        item.categoryLabel,
         item.tagline,
         ...item.specs.map((s) => s.value)
       ]
@@ -57,34 +47,12 @@
     });
   }
 
-  function updateHeaderNav(activeKey) {
-    document.querySelectorAll('.header-link[data-nav]').forEach((link) => {
-      const key = link.getAttribute('data-nav');
-      link.classList.toggle('is-active', key === activeKey);
-    });
-  }
-
   function renderProductCard(product) {
-    const MAX_DOTS = 5;
-    const swatchesHtml = product.finishes
-      .slice(0, MAX_DOTS)
-      .map(
-        (f) =>
-          `<span class="swatch-dot" style="background-color:${escapeHtml(f.hex)}" title="${escapeHtml(f.name)}"></span>`
-      )
-      .join('') + (product.finishes.length > MAX_DOTS
-        ? `<span class="swatch-more">+${product.finishes.length - MAX_DOTS}</span>`
-        : '');
-
     return `
       <a href="#/product/${escapeHtml(product.id)}" class="product-card" data-product-id="${escapeHtml(product.id)}">
         <div class="card-media">
           <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" />
           <span class="card-cta-pill">상세 보기 →</span>
-        </div>
-        <div class="card-meta-row">
-          <span class="card-category">${escapeHtml(product.categoryLabel)}</span>
-          <div class="swatch-dots" aria-label="마감 옵션">${swatchesHtml}</div>
         </div>
         <h3 class="card-title">${escapeHtml(product.name)}</h3>
         <div class="card-en-title">${escapeHtml(product.enName)}</div>
@@ -94,29 +62,23 @@
   }
 
   function renderCatalogPage() {
-    updateHeaderNav(state.category === 'all' ? 'catalog' : state.category);
+    const heroSlides = window.HERO_SLIDES || [];
+    const heroSlidesHtml = heroSlides
+      .map(
+        (src) =>
+          `<img src="${escapeHtml(src)}" alt="" onerror="this.style.visibility='hidden'" />`
+      )
+      .join('');
     document.title = 'baaglebaagle — 제품 아카이브 카탈로그';
 
     const filtered = getFilteredProducts();
-    const tabsHtml = categories
-      .map((cat) => {
-        const activeClass = state.category === cat.id ? 'is-active' : '';
-        return `
-          <button type="button" class="cat-tab ${activeClass}" data-cat="${escapeHtml(cat.id)}">
-            <span>${escapeHtml(cat.label)}</span>
-            <span class="cat-count">${getCategoryCount(cat.id)}</span>
-          </button>
-        `;
-      })
-      .join('');
-
     const gridHtml =
       filtered.length > 0
         ? `<div class="product-grid">${filtered.map(renderProductCard).join('')}</div>`
         : `
           <div class="empty-state">
             <h3>조건에 맞는 제품이 없습니다</h3>
-            <p>검색어나 카테고리를 변경하여 다른 오브제를 살펴보세요.</p>
+            <p>검색어를 변경하여 다른 리본핀을 살펴보세요.</p>
             <button type="button" class="btn-outline" id="resetFilterBtn">전체 제품 보기</button>
           </div>
         `;
@@ -128,55 +90,12 @@
             <div class="hero-eyebrow">✦ ✧ ✦</div>
             <h1 class="hero-title">바글바글 baaglebaagle<br />Made In Korea</h1>
           </div>
-          <div class="hero-meta-card" aria-label="컬렉션 요약">
-            <div>
-              <div class="hero-stat-label">등록 제품</div>
-              <div class="hero-stat-value">${products.length}종</div>
-            </div>
-            <div>
-              <div class="hero-stat-label">카테고리</div>
-              <div class="hero-stat-value">${categories.length - 1}개 섹션</div>
-            </div>
-            <div class="hero-stat-note">
-              <span>카탈로그 열람 전용 (쇼케이스)</span>
-            </div>
-          </div>
+          <div class="hero-strip" aria-label="소개 사진">${heroSlidesHtml}</div>
         </div>
       </section>
 
       <section class="catalog-section" id="catalogSection">
         <div class="container">
-          <div class="catalog-controls">
-            <div class="category-tabs" role="tablist" aria-label="제품 카테고리 필터">
-              ${tabsHtml}
-            </div>
-            <div class="search-box" id="searchBox">
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="M20 20l-3.5-3.5"></path>
-              </svg>
-              <input
-                type="search"
-                id="catalogSearchInput"
-                class="search-input"
-                placeholder="제품명, 소재, 모델명 검색..."
-                value="${escapeHtml(state.search)}"
-                aria-label="제품 검색"
-              />
-              <button
-                type="button"
-                class="search-clear"
-                id="clearSearchBtn"
-                aria-label="검색어 지우기"
-                style="display:${state.search ? 'flex' : 'none'}"
-              >×</button>
-            </div>
-          </div>
-
-          <div class="results-bar">
-            <span>표시 중인 제품 <strong>${filtered.length}</strong>개 / 전체 ${products.length}개</span>
-            <span>제품을 선택하면 상세 페이지로 이동합니다</span>
-          </div>
 
           <div id="catalogGridContainer">${gridHtml}</div>
         </div>
@@ -202,7 +121,7 @@
         : `
           <div class="empty-state">
             <h3>조건에 맞는 제품이 없습니다</h3>
-            <p>검색어나 카테고리를 변경하여 다른 오브제를 살펴보세요.</p>
+            <p>검색어를 변경하여 다른 리본핀을 살펴보세요.</p>
             <button type="button" class="btn-outline" id="resetFilterBtn">전체 제품 보기</button>
           </div>
         `;
@@ -210,7 +129,6 @@
     const resetBtn = document.getElementById('resetFilterBtn');
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        state.category = 'all';
         state.search = '';
         window.location.hash = '#/';
         renderCatalogPage();
@@ -219,14 +137,6 @@
   }
 
   function bindCatalogEvents() {
-    document.querySelectorAll('.cat-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextCat = btn.getAttribute('data-cat');
-        state.category = nextCat;
-        window.location.hash = nextCat === 'all' ? '#/' : `#/category/${nextCat}`;
-      });
-    });
-
     const searchInput = document.getElementById('catalogSearchInput');
     const clearBtn = document.getElementById('clearSearchBtn');
     if (searchInput) {
@@ -252,7 +162,6 @@
     const resetBtn = document.getElementById('resetFilterBtn');
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        state.category = 'all';
         state.search = '';
         window.location.hash = '#/';
         renderCatalogPage();
@@ -278,24 +187,10 @@
     }
 
     const product = products[idx];
-    const relatedProducts = products
-      .filter((p) => p.id !== product.id && p.category === product.category)
-      .concat(products.filter((p) => p.id !== product.id && p.category !== product.category))
-      .slice(0, 3);
+    // 목록에서 현재 제품 바로 앞의 3개 (앞이 모자라면 맨 뒤에서 이어서)
+    const relatedProducts = [3, 2, 1].map((n) => products[(idx - n + products.length) % products.length]);
 
-    updateHeaderNav(product.category);
     document.title = `${product.name} — baaglebaagle`;
-
-    const finishesHtml = product.finishes
-      .map(
-        (f, i) => `
-          <button type="button" class="finish-chip ${i === 0 ? 'is-selected' : ''}" data-finish-index="${i}">
-            <span class="finish-swatch" style="background-color:${escapeHtml(f.hex)}"></span>
-            <span>${escapeHtml(f.name)}</span>
-          </button>
-        `
-      )
-      .join('');
 
     const featuresHtml = product.features
       .map((feat) => `<li>${escapeHtml(feat)}</li>`)
@@ -316,25 +211,15 @@
       <article class="detail-page">
         <div class="container">
           <div class="detail-topbar">
-            <nav class="breadcrumb" aria-label="현재 위치">
-              <a href="#/">전체 컬렉션</a>
-              <span>/</span>
-              <a href="#/category/${escapeHtml(product.category)}">${escapeHtml(product.categoryLabel)}</a>
-              <span>/</span>
-              <span class="breadcrumb-current">${escapeHtml(product.name)}</span>
-            </nav>
-            <div class="detail-topbar-actions">
-              <button type="button" class="back-btn" id="copyProductLinkBtn">제품 링크 복사</button>
-              <a href="#/" class="back-btn">← 목록으로 돌아가기</a>
-            </div>
+            <button type="button" class="btn-outline" onclick="window.goBack()">← 전체목록</button>
           </div>
 
           <div class="detail-layout">
             <div class="detail-gallery">
               <div class="detail-image-frame" id="detailZoomTrigger" role="button" tabindex="0" aria-label="제품 사진 크게 보기">
                 <img id="detailMainImg" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" />
-                <span class="zoom-hint">클릭하여 크게 보기 ↗</span>
               </div>
+              <button type="button" class="zoom-hint" onclick="document.getElementById('detailZoomTrigger').click()">클릭하여 크게 보기 ↗</button>
               ${(product.images && product.images.length > 1) ? `
               <div class="detail-thumbs" role="group" aria-label="제품 사진 목록">
                 ${product.images.map((src, i) => `
@@ -346,19 +231,9 @@
 
             <div class="detail-content">
               <div class="detail-info-header">
-                <div class="detail-tag-row">
-                  <span class="detail-cat-pill">${escapeHtml(product.categoryLabel)}</span>
-                </div>
                 <h1 class="detail-title">${escapeHtml(product.name)}</h1>
                 <div class="detail-en-title">${escapeHtml(product.enName)}</div>
                 <p class="detail-tagline">✦ ✧ ✦</p>
-              </div>
-
-              <div class="detail-block">
-                <h2 class="detail-block-title">Color &amp; Material Finish</h2>
-                <div class="finish-selector${product.finishCols ? ' is-grid' : ''}${product.finishCols > 4 ? ' is-dense' : ''}" id="finishSelector"${product.finishCols ? ` style="--cols:${product.finishCols};--cols-m:${Math.min(product.finishCols, product.finishCols > 4 ? 3 : product.finishCols)}"` : ''}>
-                  ${finishesHtml}
-                </div>
               </div>
 
               <div class="detail-block">
@@ -394,41 +269,6 @@
   }
 
   function bindDetailEvents(product) {
-    const copyBtn = document.getElementById('copyProductLinkBtn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', () => {
-        const url = window.location.href;
-        const markCopied = () => {
-          copyBtn.textContent = '링크 복사됨 ✓';
-          copyBtn.classList.add('is-copied');
-          setTimeout(() => {
-            copyBtn.textContent = '제품 링크 복사';
-            copyBtn.classList.remove('is-copied');
-          }, 1800);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(markCopied).catch(() => {});
-        } else {
-          const tempInput = document.createElement('input');
-          tempInput.value = url;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          try {
-            document.execCommand('copy');
-            markCopied();
-          } catch (_) {}
-          document.body.removeChild(tempInput);
-        }
-      });
-    }
-
-    document.querySelectorAll('#finishSelector .finish-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('#finishSelector .finish-chip').forEach((c) => c.classList.remove('is-selected'));
-        chip.classList.add('is-selected');
-      });
-    });
-
     let currentImg = product.image;
     let currentIdx = 0;
     const mainImg = document.getElementById('detailMainImg');
@@ -507,15 +347,6 @@
       return;
     }
 
-    if (hash.startsWith('#/category/')) {
-      const catId = decodeURIComponent(hash.replace('#/category/', '').trim());
-      const validCat = categories.some((c) => c.id === catId);
-      state.category = validCat ? catId : 'all';
-      renderCatalogPage();
-      return;
-    }
-
-    state.category = 'all';
     renderCatalogPage();
   }
 
@@ -537,6 +368,12 @@
       closeLightbox();
     }
   });
+
+  // '전체목록'은 항상 전체 목록으로
+  window.goBack = () => {
+    window.location.hash = '#/';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
 
   window.addEventListener('hashchange', handleRoute);
   handleRoute();

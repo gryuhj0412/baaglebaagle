@@ -3,23 +3,21 @@
  * Pure exhibition / showcase catalog (no pricing or e-commerce fields).
  */
 
-window.CATALOG_CATEGORIES = [
-  { id: 'all', label: '전체', en: 'All Objects' },
-  { id: 'lighting', label: '자동핀', en: 'Auto Hair Pin' },
-  { id: 'audio-tech', label: '바나나핀', en: 'Banana Hair Pin' },
-  { id: 'desk', label: '집게핀', en: 'Claw Clip' },
-  { id: 'living', label: '리본테이프', en: 'Ribbon Tape' },
-  { id: 'hair', label: '헤어', en: 'Hair Accessories' }
+// 첫 화면 오른쪽 사진 (A4 사진 파일 이름을 왼쪽부터 순서대로 적어 주세요)
+window.HERO_SLIDES = [
+  'hero-01.jpeg',
+  'hero-02.jpeg',
+  'hero-03.jpeg',
+  'hero-04.jpeg',
+  'hero-05.jpeg'
 ];
 
 window.PRODUCTS = [
   {
-    id: 'lumen-table-lamp',
+    id: 'long-tail-ribbon',
     number: '01',
     name: '✦',
     enName: '',
-    category: 'lighting',
-    categoryLabel: '자동핀',
     tagline: '',
     image: 'product-01.jpeg',
     images: ['product-01.jpeg'],
@@ -46,19 +44,17 @@ window.PRODUCTS = [
     features: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: 'Ø 140 × H 255 mm' },
-      { label: '무게', value: '680 g' },
-      { label: '소재', value: '아노다이징 알루미늄, 폴리카보네이트 디퓨저' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '새틴 리본, 골드톤 장식' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
   {
-    id: 'arc-desk-light',
+    id: 'organza-volume-ribbon',
     number: '02',
     name: '✦',
     enName: '',
-    category: 'lighting',
-    categoryLabel: '자동핀',
     tagline: '',
     image: 'product-02.jpeg',
     images: ['product-02.jpeg'],
@@ -74,19 +70,18 @@ window.PRODUCTS = [
     features: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: 'W 420 × D 150 × H 410 mm' },
-      { label: '무게', value: '1,420 g' },
-      { label: '소재', value: '브러시드 스테인리스 스틸, 아크릴 광확산판' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '오간자 리본, 큐빅 링 장식' },
+      { label: '고정 방식', value: '바렛핀 / 집게핀' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
   {
-    id: 'glow-ambient-orb',
+    id: 'satin-layer-ribbon',
     number: '03',
     name: '✦',
     enName: '',
-    category: 'lighting',
-    categoryLabel: '자동핀',
     tagline: '',
     image: 'product-03.jpeg',
     images: ['product-03.jpeg'],
@@ -110,19 +105,17 @@ window.PRODUCTS = [
     features: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: 'Ø 180 × H 192 mm' },
-      { label: '무게', value: '940 g' },
-      { label: '소재', value: '핸드블로운 오팔 글라스, 아노다이징 알루미늄' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '새틴 리본, 골드톤 드롭 장식' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
   {
-    id: 'sonic-one-speaker',
+    id: 'pearl-ribbon',
     number: '04',
     name: '✦',
     enName: '',
-    category: 'audio-tech',
-    categoryLabel: '바나나핀',
     tagline: '',
     image: 'product-04.jpeg',
     images: ['product-04.jpeg'],
@@ -142,19 +135,17 @@ window.PRODUCTS = [
     features: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: 'Ø 112 × H 168 mm' },
-      { label: '무게', value: '890 g' },
-      { label: '소재', value: '어쿠스틱 우븐 패브릭, 아메리칸 월넛, 알루미늄' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '쉬폰 리본, 진주 장식' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
   {
-    id: 'chrono-desk-timer',
+    id: 'chiffon-tail-ribbon',
     number: '05',
     name: '✦',
     enName: '',
-    category: 'audio-tech',
-    categoryLabel: '바나나핀',
     tagline: '',
     image: 'product-05.jpeg',
     images: ['product-05.jpeg'],
@@ -175,19 +166,17 @@ window.PRODUCTS = [
     features: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: 'Ø 78 × D 32 mm' },
-      { label: '무게', value: '245 g' },
-      { label: '소재', value: 'SUS304 브러시드 스테인리스 스틸, 강화유리' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '쉬폰 리본' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
   {
-    id: 'magstand-aluminum-dock',
+    id: 'rose-claw-pin',
     number: '06',
     name: '✦',
     enName: '',
-    category: 'audio-tech',
-    categoryLabel: '바나나핀',
     tagline: '',
     image: 'product-06.jpeg',
     images: ['product-06.jpeg'],
@@ -230,19 +219,18 @@ window.PRODUCTS = [
     features: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: 'W 92 × D 98 × H 138 mm' },
-      { label: '무게', value: '410 g' },
-      { label: '소재', value: '6061 알루미늄 합금, 마이크로 스웨이드 패드' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '새틴 플라워' },
+      { label: '고정 방식', value: '집게핀' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
   {
-    id: 'solid-brass-pen',
+    id: 'satin-curl-ribbon',
     number: '07',
     name: '✦',
     enName: '',
-    category: 'desk',
-    categoryLabel: '집게핀',
     tagline: '',
     image: 'product-07.jpeg',
     images: ['product-07.jpeg'],
@@ -262,19 +250,17 @@ window.PRODUCTS = [
     features: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: 'Ø 10.5 × L 136 mm' },
-      { label: '무게', value: '48 g (캡 포함)' },
-      { label: '소재', value: 'C36000 솔리드 브라스, 스테인리스 스틸 닙' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '새틴 리본, 드롭 장식' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
   {
-    id: 'atelier-valet-tray',
+    id: 'double-flower-claw',
     number: '08',
     name: '✦',
     enName: '',
-    category: 'desk',
-    categoryLabel: '집게핀',
     tagline: '',
     image: 'product-08.jpeg',
     images: ['product-08.jpeg'],
@@ -291,19 +277,18 @@ window.PRODUCTS = [
     features: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: 'W 220 × D 130 × H 22 mm' },
-      { label: '무게', value: '195 g' },
-      { label: '소재', value: '베지터블 태닝 카우하이드, 에코 스웨이드' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '새틴 플라워' },
+      { label: '고정 방식', value: '집게핀' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
   {
-    id: 'mono-analog-clock',
+    id: 'chiffon-curl-ribbon',
     number: '09',
     name: '✦',
     enName: '',
-    category: 'desk',
-    categoryLabel: '집게핀',
     tagline: '',
     image: 'product-09.jpeg',
     images: ['product-09.jpeg'],
@@ -320,9 +305,9 @@ window.PRODUCTS = [
     features: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: 'W 105 × D 46 × H 105 mm' },
-      { label: '무게', value: '340 g' },
-      { label: '소재', value: '알루미늄 합금, 미네랄 글라스' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '쉬폰 리본, 드롭 장식' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   }
