@@ -56,7 +56,7 @@
         <div class="container hero-grid">
           <div>
             <div class="hero-eyebrow">✦ ✧ ✦</div>
-            <h1 class="hero-title">바글바글 baaglebaagle<br />Made In Korea</h1>
+            <h1 class="hero-title">바글바글&nbsp; baaglebaagle<br />Made In Korea</h1>
           </div>
           <div class="hero-strip" aria-label="소개 사진">${heroSlidesHtml}</div>
         </div>
