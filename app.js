@@ -12,10 +12,6 @@
 
   const products = window.PRODUCTS || [];
 
-  const state = {
-    search: ''
-  };
-
   if (countBadge) {
     countBadge.textContent = `${products.length} OBJECTS`;
   }
@@ -27,24 +23,6 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
-  }
-
-  function getFilteredProducts() {
-    const query = state.search.trim().toLowerCase();
-    return products.filter((item) => {
-      if (!query) return true;
-
-      const haystack = [
-        item.name,
-        item.enName,
-        item.tagline,
-        ...item.specs.map((s) => s.value)
-      ]
-        .join(' ')
-        .toLowerCase();
-
-      return haystack.includes(query);
-    });
   }
 
   function renderProductCard(product) {
@@ -71,17 +49,7 @@
       .join('');
     document.title = 'baaglebaagle — 제품 아카이브 카탈로그';
 
-    const filtered = getFilteredProducts();
-    const gridHtml =
-      filtered.length > 0
-        ? `<div class="product-grid">${filtered.map(renderProductCard).join('')}</div>`
-        : `
-          <div class="empty-state">
-            <h3>조건에 맞는 제품이 없습니다</h3>
-            <p>검색어를 변경하여 다른 리본핀을 살펴보세요.</p>
-            <button type="button" class="btn-outline" id="resetFilterBtn">전체 제품 보기</button>
-          </div>
-        `;
+    const gridHtml = `<div class="product-grid">${products.map(renderProductCard).join('')}</div>`;
 
     appEl.innerHTML = `
       <section class="hero">
@@ -102,71 +70,28 @@
       </section>
     `;
 
-    bindCatalogEvents();
+    bindHeroDrag();
   }
 
-  function updateCatalogGridOnly() {
-    const container = document.getElementById('catalogGridContainer');
-    const resultsBar = document.querySelector('.results-bar span:first-child');
-    if (!container) return;
-
-    const filtered = getFilteredProducts();
-    if (resultsBar) {
-      resultsBar.innerHTML = `표시 중인 제품 <strong>${filtered.length}</strong>개 / 전체 ${products.length}개`;
-    }
-
-    container.innerHTML =
-      filtered.length > 0
-        ? `<div class="product-grid">${filtered.map(renderProductCard).join('')}</div>`
-        : `
-          <div class="empty-state">
-            <h3>조건에 맞는 제품이 없습니다</h3>
-            <p>검색어를 변경하여 다른 리본핀을 살펴보세요.</p>
-            <button type="button" class="btn-outline" id="resetFilterBtn">전체 제품 보기</button>
-          </div>
-        `;
-
-    const resetBtn = document.getElementById('resetFilterBtn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        state.search = '';
-        window.location.hash = '#/';
-        renderCatalogPage();
-      });
-    }
-  }
-
-  function bindCatalogEvents() {
-    const searchInput = document.getElementById('catalogSearchInput');
-    const clearBtn = document.getElementById('clearSearchBtn');
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        state.search = e.target.value;
-        if (clearBtn) {
-          clearBtn.style.display = state.search ? 'flex' : 'none';
-        }
-        updateCatalogGridOnly();
-      });
-    }
-
-    if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
-        state.search = '';
-        if (searchInput) searchInput.value = '';
-        clearBtn.style.display = 'none';
-        updateCatalogGridOnly();
-        if (searchInput) searchInput.focus();
-      });
-    }
-
-    const resetBtn = document.getElementById('resetFilterBtn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        state.search = '';
-        window.location.hash = '#/';
-        renderCatalogPage();
-      });
-    }
+  // PC에서 첫 화면 사진을 마우스로 끌어서 넘기기
+  function bindHeroDrag() {
+    const strip = appEl.querySelector('.hero-strip');
+    if (!strip) return;
+    let startX = null;
+    let startLeft = 0;
+    strip.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      e.preventDefault();
+      startX = e.clientX;
+      startLeft = strip.scrollLeft;
+      strip.setPointerCapture(e.pointerId);
+    });
+    strip.addEventListener('pointermove', (e) => {
+      if (startX !== null) strip.scrollLeft = startLeft - (e.clientX - startX);
+    });
+    const stop = () => { startX = null; };
+    strip.addEventListener('pointerup', stop);
+    strip.addEventListener('pointercancel', stop);
   }
 
   function renderDetailPage(productId) {
@@ -191,10 +116,6 @@
     const relatedProducts = [3, 2, 1].map((n) => products[(idx - n + products.length) % products.length]);
 
     document.title = `${product.name} — baaglebaagle`;
-
-    const featuresHtml = product.features
-      .map((feat) => `<li>${escapeHtml(feat)}</li>`)
-      .join('');
 
     const specsHtml = product.specs
       .map(

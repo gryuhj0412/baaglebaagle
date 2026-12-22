@@ -27,21 +27,8 @@ window.PRODUCTS = [
       { name: '샌드 베이지', hex: '#D9C5A8' },
       { name: '로열 블루', hex: '#1F46C8' },
       { name: '카키 브라운', hex: '#9B8366' },
-      { name: '더스티 핑크', hex: '#D1ACAD' },
-      { name: '브라운', hex: '#7A4B36' },
-      { name: '딥 퍼플', hex: '#4B1F63' },
-      { name: '다크 브라운', hex: '#4A3228' },
-      { name: '레드', hex: '#C42B2B' },
-      { name: '딥 그린', hex: '#1F4A3A' },
-      { name: '와인', hex: '#5A1C2B' },
-      { name: '블랙', hex: '#1A1A1C' },
-      { name: '마젠타', hex: '#B3235F' },
-      { name: '스카이 블루', hex: '#6FA6D8' },
-      { name: '핑크 라벤더', hex: '#C98FC9' }
+      { name: '더스티 핑크', hex: '#D1ACAD' }
     ],
-    description: '',
-    designNote: '',
-    features: [],
     specs: [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
@@ -65,15 +52,11 @@ window.PRODUCTS = [
       { name: '블랙 · 집게핀', hex: '#232325' },
       { name: '아이보리 · 집게핀', hex: '#EDE4D4' }
     ],
-    description: '',
-    designNote: '',
-    features: [],
     specs: [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
       { label: '소재', value: '오간자 리본, 큐빅 링 장식' },
-      { label: '고정 방식', value: '바렛핀 / 집게핀' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -91,18 +74,8 @@ window.PRODUCTS = [
       { name: '머스터드', hex: '#D9A62A' },
       { name: '버건디', hex: '#6E1F2B' },
       { name: '라이트 핑크', hex: '#EBC9CC' },
-      { name: '블루 그레이', hex: '#A6A8B5' },
-      { name: '다크 초콜릿', hex: '#3E2427' },
-      { name: '누드 베이지', hex: '#CBA396' },
-      { name: '카멜', hex: '#A98763' },
-      { name: '네이비', hex: '#2D2A5A' },
-      { name: '바이올렛', hex: '#6B1B86' },
-      { name: '딥 그린', hex: '#1E5A47' },
-      { name: '블랙', hex: '#1A1A1A' }
+      { name: '블루 그레이', hex: '#A6A8B5' }
     ],
-    description: '',
-    designNote: '',
-    features: [],
     specs: [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
@@ -125,14 +98,8 @@ window.PRODUCTS = [
       { name: '레드', hex: '#A8142A' },
       { name: '더스티 핑크', hex: '#D99FA6' },
       { name: '카멜 베이지', hex: '#B9917C' },
-      { name: '라이트 블루', hex: '#AFCBEF' },
-      { name: '머스터드', hex: '#D09128' },
-      { name: '네이비', hex: '#1E2A52' },
-      { name: '블랙', hex: '#1B1B1D' }
+      { name: '라이트 블루', hex: '#AFCBEF' }
     ],
-    description: '',
-    designNote: '',
-    features: [],
     specs: [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
@@ -155,15 +122,8 @@ window.PRODUCTS = [
       { name: '화이트', hex: '#F4F2EE' },
       { name: '라벤더', hex: '#A98BD8' },
       { name: '더스티 로즈', hex: '#C48A98' },
-      { name: '옐로우 오렌지', hex: '#F0AE3A' },
-      { name: '레드', hex: '#D0182B' },
-      { name: '스틸 블루', hex: '#7CA2C8' },
-      { name: '세이지 그린', hex: '#8FAE8B' },
-      { name: '블랙', hex: '#1A1A1A' }
+      { name: '옐로우 오렌지', hex: '#F0AE3A' }
     ],
-    description: '',
-    designNote: '',
-    features: [],
     specs: [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
@@ -186,43 +146,13 @@ window.PRODUCTS = [
       { name: '블루그린', hex: '#1F6F7C' },
       { name: '그린', hex: '#1E3436' },
       { name: '라이트 퍼플', hex: '#B9A0DA' },
-      { name: '라이트 블루', hex: '#8DBCC0' },
-      { name: '스카이 블루', hex: '#1E96BB' },
-      { name: '블랙', hex: '#1E1E20' },
-      { name: '마젠타', hex: '#8E2A6E' },
-      { name: '다크 퍼플', hex: '#2A1F3D' },
-      { name: '민트', hex: '#35B7A8' },
-      { name: '옐로우', hex: '#F0B654' },
-      { name: '딥 옐로우', hex: '#F0A81C' },
-      { name: '와인', hex: '#5A1E2A' },
-      { name: '다크 레드', hex: '#A8142E' },
-      { name: '레드', hex: '#D0123E' },
-      { name: '핑크 베이지', hex: '#CBA6A0' },
-      { name: '인디 핑크', hex: '#A87A82' },
-      { name: '피치', hex: '#F0957F' },
-      { name: '그레이', hex: '#4A4547' },
-      { name: '라이트 그레이', hex: '#D7D6DE' },
-      { name: '베이비 핑크', hex: '#F4A5B4' },
-      { name: '핑크', hex: '#E86AA6' },
-      { name: '터키시 블루', hex: '#1F4F9A' },
-      { name: '네이비', hex: '#1A2145' },
-      { name: '체리', hex: '#C4144F' },
-      { name: '아이보리', hex: '#F1EBDB' },
-      { name: '모카 그레이', hex: '#4A3B3C' },
-      { name: '브라운', hex: '#4F3A38' },
-      { name: '코코아', hex: '#A8857C' },
-      { name: '베이지', hex: '#DDB98F' },
-      { name: '화이트', hex: '#F5F5F5' }
+      { name: '라이트 블루', hex: '#8DBCC0' }
     ],
-    description: '',
-    designNote: '',
-    features: [],
     specs: [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
       { label: '소재', value: '새틴 플라워' },
-      { label: '고정 방식', value: '집게핀' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -240,14 +170,8 @@ window.PRODUCTS = [
       { name: '누드 베이지', hex: '#D7B2A0' },
       { name: '라일락 그레이', hex: '#A9A0B4' },
       { name: '딥 그린', hex: '#1F5A48' },
-      { name: '와인', hex: '#7A1D2B' },
-      { name: '다크 브라운', hex: '#3E2A2A' },
-      { name: '다크 퍼플', hex: '#3A2850' },
-      { name: '블랙', hex: '#1A1A1A' }
+      { name: '와인', hex: '#7A1D2B' }
     ],
-    description: '',
-    designNote: '',
-    features: [],
     specs: [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
@@ -272,15 +196,11 @@ window.PRODUCTS = [
       { name: '모카 브라운', hex: '#8E6B6E' },
       { name: '블랙', hex: '#1C1C1E' }
     ],
-    description: '',
-    designNote: '',
-    features: [],
     specs: [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
       { label: '소재', value: '새틴 플라워' },
-      { label: '고정 방식', value: '집게핀' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -300,9 +220,6 @@ window.PRODUCTS = [
       { name: '크림 옐로우', hex: '#F6DFA8' },
       { name: '블랙', hex: '#1A1A1A' }
     ],
-    description: '',
-    designNote: '',
-    features: [],
     specs: [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
