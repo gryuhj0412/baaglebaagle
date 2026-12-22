@@ -181,16 +181,15 @@ img {
   background: var(--ink-muted);
 }
 
-@font-face {
-  font-family: 'KerisKeduLine';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-3@1.0/KERISKEDU_Line.woff2') format('woff2');
-  font-display: swap;
+
+.hero-sub {
+  font-size: 0.65em;
 }
 
 .hero-title {
   margin: 0 0 20px;
   font-size: clamp(30px, 4.2vw, 48px);
-  font-family: 'KerisKeduLine', var(--font-sans);
+  font-family: 'Schoolbell', 'Gaegu', var(--font-sans);
   color: #000;
   font-weight: 400;
   line-height: 1.6;
