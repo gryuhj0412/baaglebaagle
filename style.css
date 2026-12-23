@@ -189,7 +189,7 @@ img {
 .hero-title {
   margin: 0 0 20px;
   font-size: clamp(30px, 4.2vw, 48px);
-  font-family: 'Schoolbell', 'Gaegu', var(--font-sans);
+  font-family: 'Schoolbell', 'Nanum Brush Script', var(--font-sans);
   color: #000;
   font-weight: 400;
   line-height: 1.6;
