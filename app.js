@@ -179,9 +179,7 @@
     const picks = (window.FEATURED || []).map((n) => products.find((p) => p.number === n)).filter(Boolean);
     // 하단 추천 3개: BEST & NEW에서 지금 제품 다음 순서대로 (자기 자신은 제외)
     const at = picks.indexOf(product);
-    const relatedProducts = [...picks.slice(at + 1), ...picks.slice(0, at + 1)]
-      .filter((p) => p !== product)
-      .slice(0, 3);
+    const relatedProducts = [...picks.slice(at + 1), ...picks.slice(0, at + 1)];
     // 이전/다음은 항상 전체 제품에서 돕니다
     const step = (dir) => `#/product/${encodeURIComponent(products[(idx + dir + products.length) % products.length].id)}`;
 
@@ -251,8 +249,8 @@
               <h2>BEST &amp; NEW</h2>
               <a href="#/" class="header-link">View All ${products.length} →</a>
             </div>
-            <div class="related-grid">
-              ${relatedProducts.map((p) => renderProductCard(p)).join('')}
+            <div class="slider picks" aria-label="BEST &amp; NEW">
+              <div class="slider-track">${relatedProducts.map((p) => `<div class="pick">${renderProductCard(p)}</div>`).join('')}</div>
             </div>
           </section>
         </div>
@@ -260,6 +258,7 @@
     `;
 
     bindDetailEvents(product);
+    bindSliders();
   }
 
   function bindDetailEvents(product) {
