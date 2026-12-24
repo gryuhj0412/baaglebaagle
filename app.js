@@ -59,7 +59,7 @@
       </div>`;
     document.title = 'baaglebaagle — 제품 아카이브 카탈로그';
 
-    const gridHtml = `<div class="product-grid">${products.map(renderProductCard).join('')}</div>`;
+    const gridHtml = `<div class="product-grid">${products.map((p) => renderProductCard(p)).join('')}</div>`;
 
     appEl.innerHTML = `
       <section class="hero">
@@ -189,7 +189,7 @@
               <a href="#/" class="header-link">전체 ${products.length}종 보기 →</a>
             </div>
             <div class="related-grid">
-              ${relatedProducts.map(renderProductCard).join('')}
+              ${relatedProducts.map((p) => renderProductCard(p)).join('')}
             </div>
           </section>
         </div>
