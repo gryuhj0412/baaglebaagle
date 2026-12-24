@@ -65,6 +65,7 @@
       <section class="hero">
         <div class="container hero-grid">
           <div>
+            <div class="hero-eyebrow">✦ ✧ ✦</div>
             <h1 class="hero-title">baaglebaagle&nbsp; 바글바글<br /><span class="hero-sub">made in korea</span></h1>
           </div>
           ${slider('hero-photo', '소개 사진', heroSlidesHtml)}

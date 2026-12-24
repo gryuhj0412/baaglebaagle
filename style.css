@@ -877,3 +877,17 @@ img {
 .slider-dots button.is-active::before { background: #141413; }
 .picks .slider-track { cursor: grab; }
 .picks .slider-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
+.hero-eyebrow { margin-bottom: 10px; }
+.hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--ink-muted); }
