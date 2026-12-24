@@ -13,10 +13,7 @@ window.HERO_SLIDES = [
 ];
 
 // 첫 화면에 보여줄 제품 번호 (원하는 번호로 바꿔 주세요)
-window.FEATURED = [
-  { label: 'BEST', numbers: ['01', '02', '03'] },
-  { label: 'NEW', numbers: ['10', '11', '12'] }
-];
+window.FEATURED = ['12', '11', '10', '03', '02', '01'];
 
 window.PRODUCTS = [
   {

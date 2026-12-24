@@ -868,10 +868,9 @@ img {
 .slider-btn.is-next { right: 4px; }
 .hero-photo .slider-track { border-radius: var(--radius-md); background: var(--bg-card-media); }
 .hero-photo img { flex: 0 0 100%; width: 100%; aspect-ratio: 2 / 3; object-fit: contain; scroll-snap-align: start; }
-.picks { margin-top: 24px; }
 .picks .slider-track { gap: 12px; }
 .pick { flex: 0 0 calc((100% - 24px) / 3); min-width: 0; scroll-snap-align: start; }
-.pick-label { display: inline-block; margin-bottom: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+.picks-title { margin: 24px 0 10px; font-size: 14px; letter-spacing: 0.08em; }
 .picks .card-cta-pill, .picks .card-en-title, .picks .card-tagline { display: none; }
 @media (max-width: 760px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) 112px; gap: 12px; }

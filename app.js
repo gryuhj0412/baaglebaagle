@@ -10,7 +10,8 @@
   const lightboxClose = document.getElementById('lightboxClose');
   const countBadge = document.getElementById('headerCountBadge');
 
-  const products = window.PRODUCTS || [];
+  // 신상품 순: number가 큰 제품이 맨 앞에 보입니다
+  const products = [...(window.PRODUCTS || [])].sort((a, b) => Number(b.number) - Number(a.number));
 
   if (countBadge) {
     countBadge.textContent = `${products.length} OBJECTS`;
@@ -45,11 +46,10 @@
       .map((src) => `<img src="${escapeHtml(src)}" alt="소개 사진" />`)
       .join('');
     const featuredHtml = (window.FEATURED || [])
-      .flatMap((group) => group.numbers.map((number) => {
+      .map((number) => {
         const product = products.find((p) => p.number === number);
-        if (!product) return '';
-        return `<div class="pick"><span class="pick-label">${escapeHtml(group.label)}</span>${renderProductCard(product)}</div>`;
-      }))
+        return product ? `<div class="pick">${renderProductCard(product)}</div>` : '';
+      })
       .join('');
     const slider = (className, label, items) => `
       <div class="slider ${className}" aria-label="${label}">
@@ -71,7 +71,8 @@
           ${slider('hero-photo', '소개 사진', heroSlidesHtml)}
         </div>
         <div class="container">
-          ${slider('picks', '베스트와 신제품', featuredHtml)}
+          <h2 class="picks-title">BEST &amp; NEW</h2>
+          ${slider('picks', 'BEST & NEW', featuredHtml)}
         </div>
       </section>
 
