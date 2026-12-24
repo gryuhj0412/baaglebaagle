@@ -19,7 +19,7 @@ window.PRODUCTS = [
   {
     id: 'long-tail-ribbon',
     number: '01',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-01.jpeg',
@@ -34,16 +34,16 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'organza-volume-ribbon',
     number: '02',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-02.jpeg',
@@ -57,16 +57,16 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'satin-layer-ribbon',
     number: '03',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-03.jpeg',
@@ -81,16 +81,16 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'pearl-ribbon',
     number: '04',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-04.jpeg',
@@ -105,16 +105,16 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'chiffon-tail-ribbon',
     number: '05',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-05.jpeg',
@@ -129,16 +129,16 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'rose-claw-pin',
     number: '06',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-06.jpeg',
@@ -153,16 +153,16 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'satin-curl-ribbon',
     number: '07',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-07.jpeg',
@@ -177,16 +177,16 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'double-flower-claw',
     number: '08',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-08.jpeg',
@@ -201,16 +201,16 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'chiffon-curl-ribbon',
     number: '09',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-09.jpeg',
@@ -225,16 +225,16 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'scarf-pearl-ribbon',
     number: '10',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-10.jpeg',
@@ -242,16 +242,16 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'leopard-organza-ribbon',
     number: '11',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-11.jpeg',
@@ -259,16 +259,16 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'floral-tail-ribbon',
     number: '12',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-12.jpeg',
@@ -276,16 +276,16 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'sheer-long-ribbon',
     number: '13',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-13.jpeg',
@@ -293,16 +293,16 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'pleats-flower',
     number: '14',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-14.jpeg',
@@ -310,16 +310,16 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'volume-fold-ribbon',
     number: '15',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-15.jpeg',
@@ -327,16 +327,16 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'mesh-volume-ribbon',
     number: '16',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-16.jpeg',
@@ -344,16 +344,16 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'paisley-ribbon',
     number: '17',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-17.jpeg',
@@ -361,16 +361,16 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'dot-tail-ribbon',
     number: '18',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-18.jpeg',
@@ -378,16 +378,16 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'scarf-layer-ribbon',
     number: '19',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-19.jpeg',
@@ -395,16 +395,16 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
   {
     id: 'floral-chiffon-ribbon',
     number: '20',
-    name: '✦',
+    name: '',
     enName: '',
     tagline: '',
     image: 'product-20.jpeg',
@@ -412,10 +412,10 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '크기', value: '확인 중' },
-      { label: '무게', value: '확인 중' },
-      { label: '소재', value: '확인 중' },
+      { label: '제품크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
     ],
-    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   }
 ];

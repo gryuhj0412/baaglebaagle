@@ -26,11 +26,11 @@
       .replace(/'/g, '&#39;');
   }
 
-  function renderProductCard(product) {
+  function renderProductCard(product, route = 'product') {
     return `
-      <a href="#/product/${escapeHtml(product.id)}" class="product-card" data-product-id="${escapeHtml(product.id)}">
+      <a href="#/${route}/${escapeHtml(product.id)}" class="product-card" data-product-id="${escapeHtml(product.id)}">
         <div class="card-media">
-          <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" />
+          <img src="${escapeHtml(product.image)}" alt="제품 ${escapeHtml(product.number)}" loading="lazy" />
           <span class="card-cta-pill">상세 보기 →</span>
         </div>
         <h3 class="card-title">${escapeHtml(product.name)}</h3>
@@ -48,7 +48,7 @@
     const featuredHtml = (window.FEATURED || [])
       .map((number) => {
         const product = products.find((p) => p.number === number);
-        return product ? `<div class="pick">${renderProductCard(product)}</div>` : '';
+        return product ? `<div class="pick">${renderProductCard(product, 'pick')}</div>` : '';
       })
       .join('');
     const slider = (className, label, items) => `
@@ -65,7 +65,6 @@
       <section class="hero">
         <div class="container hero-grid">
           <div>
-            <div class="hero-eyebrow">✦ ✧ ✦</div>
             <h1 class="hero-title">baaglebaagle&nbsp; 바글바글<br /><span class="hero-sub">made in korea</span></h1>
           </div>
           ${slider('hero-photo', '소개 사진', heroSlidesHtml)}
@@ -97,7 +96,7 @@
     });
   }
 
-  function renderDetailPage(productId) {
+  function renderDetailPage(productId, route = 'product') {
     const idx = products.findIndex((p) => p.id === productId);
     if (idx === -1) {
       appEl.innerHTML = `
@@ -115,10 +114,15 @@
     }
 
     const product = products[idx];
+    // BEST & NEW에서 들어오면 이전/다음은 그 안에서만 돕니다
+    const picks = (window.FEATURED || []).map((n) => products.find((p) => p.number === n)).filter(Boolean);
+    const list = route === 'pick' && picks.includes(product) ? picks : products;
+    const pos = list.indexOf(product);
+    const step = (dir) => `#/${route}/${encodeURIComponent(list[(pos + dir + list.length) % list.length].id)}`;
     // 목록에서 현재 제품 바로 앞의 3개 (앞이 모자라면 맨 뒤에서 이어서)
     const relatedProducts = [3, 2, 1].map((n) => products[(idx - n + products.length) % products.length]);
 
-    document.title = `${product.name} — baaglebaagle`;
+    document.title = 'baaglebaagle';
 
     const specsHtml = product.specs
       .map(
@@ -136,12 +140,16 @@
         <div class="container">
           <div class="detail-topbar">
             <button type="button" class="btn-outline" onclick="window.goBack()">← 전체목록</button>
+            <nav class="detail-nav">
+              <a class="btn-outline" href="${step(-1)}">‹ 이전</a>
+              <a class="btn-outline" href="${step(1)}">다음 ›</a>
+            </nav>
           </div>
 
           <div class="detail-layout">
             <div class="detail-gallery">
               <div class="detail-image-frame" id="detailZoomTrigger" role="button" tabindex="0" aria-label="제품 사진 크게 보기">
-                <img id="detailMainImg" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" />
+                <img id="detailMainImg" src="${escapeHtml(product.image)}" alt="제품 ${escapeHtml(product.number)}" />
               </div>
               <button type="button" class="zoom-hint" onclick="document.getElementById('detailZoomTrigger').click()">클릭하여 크게 보기 ↗</button>
               ${(product.images && product.images.length > 1) ? `
@@ -157,7 +165,6 @@
               <div class="detail-info-header">
                 <h1 class="detail-title">${escapeHtml(product.name)}</h1>
                 <div class="detail-en-title">${escapeHtml(product.enName)}</div>
-                <p class="detail-tagline">✦ ✧ ✦</p>
               </div>
 
               <div class="detail-block">
@@ -215,7 +222,7 @@
       let swiped = false;
       const openZoom = () => {
         lightboxImg.src = currentImg;
-        lightboxImg.alt = product.name;
+        lightboxImg.alt = `제품 ${product.number}`;
         lightboxEl.classList.add('is-open');
       };
       zoomTrigger.addEventListener('click', () => {
@@ -264,9 +271,9 @@
   function handleRoute() {
     const hash = window.location.hash || '#/';
 
-    if (hash.startsWith('#/product/')) {
-      const productId = decodeURIComponent(hash.replace('#/product/', '').trim());
-      renderDetailPage(productId);
+    const match = hash.match(/^#\/(product|pick)\/(.+)$/);
+    if (match) {
+      renderDetailPage(decodeURIComponent(match[2].trim()), match[1]);
       window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }

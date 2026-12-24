@@ -878,3 +878,16 @@ img {
   .picks .slider-track { gap: 8px; }
   .pick { flex-basis: calc((100% - 16px) / 3); }
 }
+
+/* 이름이 없으면 빈 줄을 남기지 않음 */
+.card-title:empty, .card-en-title:empty, .card-tagline:empty, .detail-title:empty, .detail-en-title:empty { display: none; }
+
+/* 제품 사진과 설명 사이 간격 줄이기 */
+.detail-info-header:has(.detail-title:empty):has(.detail-en-title:empty) { display: none; }
+.detail-layout { gap: 32px; }
+@media (max-width: 900px) { .detail-layout { gap: 12px; } .detail-gallery { position: static; } }
+.zoom-hint { margin-top: 6px; }
+.card-media { margin-bottom: 0; }
+
+.detail-nav { display: flex; gap: 8px; }
+.detail-nav .btn-outline { padding: 10px 16px; }
