@@ -893,3 +893,7 @@ img {
 .hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--ink-muted); }
 
 .zoom-hint { padding: 7px 14px; font-size: 13px; border: 1px solid var(--border-strong); }
+
+/* All / Prev / Next 버튼 높이 줄이기 */
+.detail-topbar .btn-outline { padding: 3px 12px; font-size: 13px; line-height: 1.5; min-height: 0; }
+.detail-topbar > button.btn-outline { padding-left: 22px; padding-right: 22px; }

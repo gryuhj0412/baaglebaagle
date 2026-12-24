@@ -214,7 +214,7 @@
               <div class="detail-image-frame" id="detailZoomTrigger" role="button" tabindex="0" aria-label="제품 사진 크게 보기">
                 <img id="detailMainImg" src="${escapeHtml(product.image)}" alt="제품 ${escapeHtml(product.number)}" />
               </div>
-              <button type="button" class="zoom-hint" onclick="document.getElementById('detailZoomTrigger').click()" >크게보기+</button>
+              <button type="button" class="zoom-hint" onclick="document.getElementById('detailZoomTrigger').click()" >크게보기 +</button>
               ${(product.images && product.images.length > 1) ? `
               <div class="detail-thumbs" role="group" aria-label="제품 사진 목록">
                 ${product.images.map((src, i) => `
