@@ -897,3 +897,7 @@ img {
 /* All / Prev / Next 버튼 높이 줄이기 */
 .detail-topbar .btn-outline { padding: 3px 12px; font-size: 13px; line-height: 1.5; min-height: 0; }
 .detail-topbar > button.btn-outline { padding-left: 22px; padding-right: 22px; }
+.detail-topbar { margin-top: 8px; padding-bottom: 10px; margin-bottom: 14px; }
+.lightbox-content { padding-top: 52px; }
+.lightbox-close { top: 7px; right: 10px; border: 1px solid var(--border-strong); }
+.lightbox-content img { max-height: calc(82vh - 52px); }
