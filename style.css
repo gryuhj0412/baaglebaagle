@@ -853,31 +853,29 @@ img {
 }
 
 /* 첫 화면 오른쪽 사진 (기존 네모칸 크기 그대로, A4 사진이 붙어서 한눈에 보이게) */
-.hero-strip {
-  display: flex;
-  height: 168.5px;
-  overflow: hidden;
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  background: var(--bg-card-media);
-}
-.hero-strip img {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
 /* 첫 화면 위쪽 여백 줄이기 */
 .hero { padding-top: 16px; }
 .hero-eyebrow { margin-bottom: 10px; }
 .catalog-section { padding-top: 28px; }
 
-/* 첫 화면 사진: 높이에 맞추고 옆으로 밀어서 보기 (PC·모바일 공통) */
-.hero-grid > * { min-width: 0; }
-.hero-strip { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; gap: 8px; cursor: grab; user-select: none; }
-.hero-strip img { flex: 0 0 auto; width: auto; height: 100%; }
+/* 첫 화면: 글씨 옆 사진 1장 + 아래 베스트/신제품 */
+.hero-grid { grid-template-columns: minmax(0, 1fr) 200px; gap: 24px; align-items: center; }
+.slider { position: relative; min-width: 0; }
+.slider-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slider-track::-webkit-scrollbar { display: none; }
+.slider-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border: 1px solid var(--border-strong); border-radius: 50%; background: rgba(255,255,255,0.9); color: #141413; font-size: 18px; line-height: 1; cursor: pointer; }
+.slider-btn.is-prev { left: 4px; }
+.slider-btn.is-next { right: 4px; }
+.hero-photo .slider-track { border-radius: var(--radius-md); background: var(--bg-card-media); }
+.hero-photo img { flex: 0 0 100%; width: 100%; aspect-ratio: 2 / 3; object-fit: contain; scroll-snap-align: start; }
+.picks { margin-top: 24px; }
+.picks .slider-track { gap: 12px; }
+.pick { flex: 0 0 calc((100% - 24px) / 3); min-width: 0; scroll-snap-align: start; }
+.pick-label { display: inline-block; margin-bottom: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+.picks .card-cta-pill, .picks .card-en-title, .picks .card-tagline { display: none; }
 @media (max-width: 760px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) 112px; gap: 12px; }
+  .hero-title { font-size: clamp(20px, 6vw, 30px); }
+  .picks .slider-track { gap: 8px; }
+  .pick { flex-basis: calc((100% - 16px) / 3); }
 }

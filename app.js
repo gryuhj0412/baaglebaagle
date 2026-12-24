@@ -42,11 +42,21 @@
   function renderCatalogPage() {
     const heroSlides = window.HERO_SLIDES || [];
     const heroSlidesHtml = heroSlides
-      .map(
-        (src) =>
-          `<img src="${escapeHtml(src)}" alt="" onerror="this.style.visibility='hidden'" />`
-      )
+      .map((src) => `<img src="${escapeHtml(src)}" alt="소개 사진" />`)
       .join('');
+    const featuredHtml = (window.FEATURED || [])
+      .flatMap((group) => group.numbers.map((number) => {
+        const product = products.find((p) => p.number === number);
+        if (!product) return '';
+        return `<div class="pick"><span class="pick-label">${escapeHtml(group.label)}</span>${renderProductCard(product)}</div>`;
+      }))
+      .join('');
+    const slider = (className, label, items) => `
+      <div class="slider ${className}" aria-label="${label}">
+        <div class="slider-track">${items}</div>
+        <button type="button" class="slider-btn is-prev" aria-label="이전">‹</button>
+        <button type="button" class="slider-btn is-next" aria-label="다음">›</button>
+      </div>`;
     document.title = 'baaglebaagle — 제품 아카이브 카탈로그';
 
     const gridHtml = `<div class="product-grid">${products.map(renderProductCard).join('')}</div>`;
@@ -58,7 +68,10 @@
             <div class="hero-eyebrow">✦ ✧ ✦</div>
             <h1 class="hero-title">baaglebaagle&nbsp; 바글바글<br /><span class="hero-sub">made in korea</span></h1>
           </div>
-          <div class="hero-strip" aria-label="소개 사진">${heroSlidesHtml}</div>
+          ${slider('hero-photo', '소개 사진', heroSlidesHtml)}
+        </div>
+        <div class="container">
+          ${slider('picks', '베스트와 신제품', featuredHtml)}
         </div>
       </section>
 
@@ -70,28 +83,17 @@
       </section>
     `;
 
-    bindHeroDrag();
+    bindSliders();
   }
 
-  // PC에서 첫 화면 사진을 마우스로 끌어서 넘기기
-  function bindHeroDrag() {
-    const strip = appEl.querySelector('.hero-strip');
-    if (!strip) return;
-    let startX = null;
-    let startLeft = 0;
-    strip.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      e.preventDefault();
-      startX = e.clientX;
-      startLeft = strip.scrollLeft;
-      strip.setPointerCapture(e.pointerId);
+  // 화살표 버튼으로 넘기기 (휴대폰은 손가락으로 밀어도 됩니다)
+  function bindSliders() {
+    appEl.querySelectorAll('.slider').forEach((slider) => {
+      const track = slider.querySelector('.slider-track');
+      const move = (dir) => track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' });
+      slider.querySelector('.is-prev').addEventListener('click', () => move(-1));
+      slider.querySelector('.is-next').addEventListener('click', () => move(1));
     });
-    strip.addEventListener('pointermove', (e) => {
-      if (startX !== null) strip.scrollLeft = startLeft - (e.clientX - startX);
-    });
-    const stop = () => { startX = null; };
-    strip.addEventListener('pointerup', stop);
-    strip.addEventListener('pointercancel', stop);
   }
 
   function renderDetailPage(productId) {

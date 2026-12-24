@@ -12,6 +12,12 @@ window.HERO_SLIDES = [
   'hero-05.jpeg'
 ];
 
+// 첫 화면에 보여줄 제품 번호 (원하는 번호로 바꿔 주세요)
+window.FEATURED = [
+  { label: 'BEST', numbers: ['01', '02', '03'] },
+  { label: 'NEW', numbers: ['10', '11', '12'] }
+];
+
 window.PRODUCTS = [
   {
     id: 'long-tail-ribbon',
@@ -33,7 +39,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '새틴 리본, 골드톤 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -56,7 +62,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '오간자 리본, 큐빅 링 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -80,7 +86,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '새틴 리본, 골드톤 드롭 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -104,7 +110,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '쉬폰 리본, 진주 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -128,7 +134,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '쉬폰 리본' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -152,7 +158,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '새틴 플라워' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -176,7 +182,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '새틴 리본, 드롭 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -200,7 +206,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '새틴 플라워' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -224,7 +230,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '쉬폰 리본, 드롭 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -241,7 +247,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '스카프 리본, 진주 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -258,7 +264,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '오간자 리본, 진주 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -275,7 +281,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '쉬폰 리본, 진주 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -292,7 +298,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '쉬폰 리본, 진주 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -309,7 +315,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '주름 쉬폰 플라워' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -326,7 +332,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '쉬폰 리본' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -343,7 +349,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '망사 리본, 드롭 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -360,7 +366,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '패턴 리본, 진주 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -377,7 +383,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '쉬폰 리본, 진주 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -394,7 +400,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '새틴 스카프 리본, 진주 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   },
@@ -411,7 +417,7 @@ window.PRODUCTS = [
       { label: '원산지', value: '한국' },
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
-      { label: '소재', value: '쉬폰 리본, 진주 장식' },
+      { label: '소재', value: '확인 중' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   }
