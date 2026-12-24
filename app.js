@@ -48,7 +48,7 @@
     const featuredHtml = (window.FEATURED || [])
       .map((number) => {
         const product = products.find((p) => p.number === number);
-        return product ? `<div class="pick">${renderProductCard(product, 'pick')}</div>` : '';
+        return product ? `<div class="pick">${renderProductCard(product)}</div>` : '';
       })
       .join('');
     const slider = (className, label, items) => `
@@ -91,9 +91,70 @@
     appEl.querySelectorAll('.slider').forEach((slider) => {
       const track = slider.querySelector('.slider-track');
       const move = (dir) => track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' });
+      if (slider.classList.contains('picks')) return bindDots(slider, track);
       slider.querySelector('.is-prev').addEventListener('click', () => move(-1));
       slider.querySelector('.is-next').addEventListener('click', () => move(1));
     });
+  }
+
+  // BEST & NEW: 화살표 대신 점 표시, PC에서는 마우스로 끌어서 넘기기
+  function bindDots(slider, track) {
+    slider.querySelectorAll('.slider-btn').forEach((b) => b.remove());
+    const dots = document.createElement('div');
+    dots.className = 'slider-dots';
+    slider.appendChild(dots);
+    const pages = () => Math.max(1, Math.ceil((track.scrollWidth - 2) / (track.clientWidth || 1)));
+    const current = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      return max > 0 ? Math.round((track.scrollLeft / max) * (dots.children.length - 1)) : 0;
+    };
+    const mark = () => [...dots.children].forEach((d, i) => d.classList.toggle('is-active', i === current()));
+    const build = () => {
+      const count = track.clientWidth ? pages() : 1;
+      dots.innerHTML = '';
+      for (let i = 0; i < count && count > 1; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `${i + 1}번째 묶음 보기`);
+        dot.addEventListener('click', () => track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }));
+        dots.appendChild(dot);
+      }
+      mark();
+    };
+    track.addEventListener('scroll', mark, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(build).observe(track);
+    build();
+
+    let startX = null;
+    let startLeft = 0;
+    let moved = false;
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      startX = e.clientX;
+      startLeft = track.scrollLeft;
+      moved = false;
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 5) {
+        moved = true;
+        track.classList.add('is-dragging');
+        track.setPointerCapture(e.pointerId);
+      }
+      if (moved) track.scrollLeft = startLeft - dx;
+    });
+    const end = () => {
+      startX = null;
+      track.classList.remove('is-dragging');
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    // 끌었을 때는 상세 페이지가 열리지 않게
+    track.addEventListener('click', (e) => {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
   }
 
   function renderDetailPage(productId, route = 'product') {
@@ -114,16 +175,14 @@
     }
 
     const product = products[idx];
-    // BEST & NEW에서 들어오면 이전/다음은 그 안에서만 돕니다
     const picks = (window.FEATURED || []).map((n) => products.find((p) => p.number === n)).filter(Boolean);
-    const list = route === 'pick' && picks.includes(product) ? picks : products;
-    const pos = list.indexOf(product);
     // 하단 추천 3개: BEST & NEW에서 지금 제품 다음 순서대로 (자기 자신은 제외)
     const at = picks.indexOf(product);
     const relatedProducts = [...picks.slice(at + 1), ...picks.slice(0, at + 1)]
       .filter((p) => p !== product)
       .slice(0, 3);
-    const step = (dir) => `#/${route}/${encodeURIComponent(list[(pos + dir + list.length) % list.length].id)}`;
+    // 이전/다음은 항상 전체 제품에서 돕니다
+    const step = (dir) => `#/product/${encodeURIComponent(products[(idx + dir + products.length) % products.length].id)}`;
 
     document.title = 'baaglebaagle';
 
