@@ -1,5 +1,5 @@
 /**
- * baaglebaagle — Product Catalog Data (9 Objects)
+ * baaglebaagle — Product Catalog Data (20 Objects)
  * Pure exhibition / showcase catalog (no pricing or e-commerce fields).
  */
 
@@ -225,6 +225,193 @@ window.PRODUCTS = [
       { label: '크기', value: '확인 중' },
       { label: '무게', value: '확인 중' },
       { label: '소재', value: '쉬폰 리본, 드롭 장식' },
+    ],
+    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+  },
+  {
+    id: 'scarf-pearl-ribbon',
+    number: '10',
+    name: '✦',
+    enName: '',
+    tagline: '',
+    image: 'product-10.jpeg',
+    images: ['product-10.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '스카프 리본, 진주 장식' },
+    ],
+    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+  },
+  {
+    id: 'leopard-organza-ribbon',
+    number: '11',
+    name: '✦',
+    enName: '',
+    tagline: '',
+    image: 'product-11.jpeg',
+    images: ['product-11.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '오간자 리본, 진주 장식' },
+    ],
+    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+  },
+  {
+    id: 'floral-tail-ribbon',
+    number: '12',
+    name: '✦',
+    enName: '',
+    tagline: '',
+    image: 'product-12.jpeg',
+    images: ['product-12.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '쉬폰 리본, 진주 장식' },
+    ],
+    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+  },
+  {
+    id: 'sheer-long-ribbon',
+    number: '13',
+    name: '✦',
+    enName: '',
+    tagline: '',
+    image: 'product-13.jpeg',
+    images: ['product-13.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '쉬폰 리본, 진주 장식' },
+    ],
+    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+  },
+  {
+    id: 'pleats-flower',
+    number: '14',
+    name: '✦',
+    enName: '',
+    tagline: '',
+    image: 'product-14.jpeg',
+    images: ['product-14.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '주름 쉬폰 플라워' },
+    ],
+    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+  },
+  {
+    id: 'volume-fold-ribbon',
+    number: '15',
+    name: '✦',
+    enName: '',
+    tagline: '',
+    image: 'product-15.jpeg',
+    images: ['product-15.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '쉬폰 리본' },
+    ],
+    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+  },
+  {
+    id: 'mesh-volume-ribbon',
+    number: '16',
+    name: '✦',
+    enName: '',
+    tagline: '',
+    image: 'product-16.jpeg',
+    images: ['product-16.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '망사 리본, 드롭 장식' },
+    ],
+    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+  },
+  {
+    id: 'paisley-ribbon',
+    number: '17',
+    name: '✦',
+    enName: '',
+    tagline: '',
+    image: 'product-17.jpeg',
+    images: ['product-17.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '패턴 리본, 진주 장식' },
+    ],
+    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+  },
+  {
+    id: 'dot-tail-ribbon',
+    number: '18',
+    name: '✦',
+    enName: '',
+    tagline: '',
+    image: 'product-18.jpeg',
+    images: ['product-18.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '쉬폰 리본, 진주 장식' },
+    ],
+    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+  },
+  {
+    id: 'scarf-layer-ribbon',
+    number: '19',
+    name: '✦',
+    enName: '',
+    tagline: '',
+    image: 'product-19.jpeg',
+    images: ['product-19.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '새틴 스카프 리본, 진주 장식' },
+    ],
+    care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
+  },
+  {
+    id: 'floral-chiffon-ribbon',
+    number: '20',
+    name: '✦',
+    enName: '',
+    tagline: '',
+    image: 'product-20.jpeg',
+    images: ['product-20.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '크기', value: '확인 중' },
+      { label: '무게', value: '확인 중' },
+      { label: '소재', value: '쉬폰 리본, 진주 장식' },
     ],
     care: '바글바글이 한국에서 하나하나 정성껏 만들고 꼼꼼하게 검수한 제품입니다.'
   }
