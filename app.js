@@ -26,6 +26,35 @@
       .replace(/'/g, '&#39;');
   }
 
+  // 사진의 남는 여백을 사진 끝줄 색으로 채우기 (새로 올린 사진에도 자동 적용)
+  function fillEdges(img) {
+    if (!img.clientWidth || !img.clientHeight || !img.naturalWidth) return;
+    const wide = img.naturalWidth / img.naturalHeight > img.clientWidth / img.clientHeight;
+    const size = 40;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    try {
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, size, size);
+      // 여백이 위아래면 첫 줄/끝 줄, 좌우면 첫 칸/끝 칸의 평균색
+      const color = (pos) => {
+        const d = wide ? ctx.getImageData(0, pos, size, 1).data : ctx.getImageData(pos, 0, 1, size).data;
+        const sum = [0, 0, 0];
+        for (let i = 0; i < d.length; i += 4) for (let c = 0; c < 3; c++) sum[c] += d[i + c];
+        return `rgb(${sum.map((v) => Math.round(v / size)).join(',')})`;
+      };
+      const first = color(0);
+      const last = color(size - 1);
+      img.style.background = `linear-gradient(${wide ? 'to bottom' : 'to right'}, ${first} 50%, ${last} 50%)`;
+    } catch (e) {
+      // 색을 읽을 수 없는 환경(파일을 직접 열었을 때 등)에서는 기본 배경 그대로
+    }
+  }
+  document.addEventListener('load', (e) => {
+    const img = e.target;
+    if (img.tagName === 'IMG' && img.closest('.card-media, .detail-image-frame, .hero-photo')) fillEdges(img);
+  }, true);
+
   function renderProductCard(product, route = 'product') {
     return `
       <a href="#/${route}/${escapeHtml(product.id)}" class="product-card" data-product-id="${escapeHtml(product.id)}">
