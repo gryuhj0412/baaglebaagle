@@ -118,9 +118,12 @@
     const picks = (window.FEATURED || []).map((n) => products.find((p) => p.number === n)).filter(Boolean);
     const list = route === 'pick' && picks.includes(product) ? picks : products;
     const pos = list.indexOf(product);
+    // 하단 추천 3개: BEST & NEW에서 지금 제품 다음 순서대로 (자기 자신은 제외)
+    const at = picks.indexOf(product);
+    const relatedProducts = [...picks.slice(at + 1), ...picks.slice(0, at + 1)]
+      .filter((p) => p !== product)
+      .slice(0, 3);
     const step = (dir) => `#/${route}/${encodeURIComponent(list[(pos + dir + list.length) % list.length].id)}`;
-    // 목록에서 현재 제품 바로 앞의 3개 (앞이 모자라면 맨 뒤에서 이어서)
-    const relatedProducts = [3, 2, 1].map((n) => products[(idx - n + products.length) % products.length]);
 
     document.title = 'baaglebaagle';
 
@@ -185,7 +188,7 @@
 
           <section class="related-section">
             <div class="related-header">
-              <h2>함께 살펴볼 만한 제품</h2>
+              <h2>BEST &amp; NEW</h2>
               <a href="#/" class="header-link">전체 ${products.length}종 보기 →</a>
             </div>
             <div class="related-grid">
