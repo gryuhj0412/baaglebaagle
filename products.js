@@ -34,7 +34,7 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -57,7 +57,7 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -81,7 +81,7 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -105,7 +105,7 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -129,7 +129,7 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -153,7 +153,7 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -177,7 +177,7 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -201,7 +201,7 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -225,7 +225,7 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -242,7 +242,7 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -259,7 +259,7 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -276,7 +276,7 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -293,7 +293,7 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -310,7 +310,7 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -327,7 +327,7 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -344,7 +344,7 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -361,7 +361,7 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -378,7 +378,7 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -395,7 +395,7 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],
@@ -412,7 +412,7 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품크기', value: '확인 중' },
+      { label: '제품 크기', value: '확인 중' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '확인 중' },
     ],

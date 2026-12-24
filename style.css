@@ -161,25 +161,9 @@ img {
   align-items: end;
 }
 
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  margin-bottom: 18px;
-}
 
-.hero-eyebrow::before {
-  content: '';
-  display: inline-block;
-  width: 24px;
-  height: 1px;
-  background: var(--ink-muted);
-}
+
+
 
 
 .hero-sub {
@@ -415,12 +399,7 @@ img {
   margin: 0 0 16px;
 }
 
-.detail-tagline {
-  margin: 0;
-  font-size: 16px;
-  color: var(--ink-secondary);
-  word-break: keep-all;
-}
+
 
 .detail-block {
   margin-bottom: 28px;
@@ -855,7 +834,7 @@ img {
 /* 첫 화면 오른쪽 사진 (기존 네모칸 크기 그대로, A4 사진이 붙어서 한눈에 보이게) */
 /* 첫 화면 위쪽 여백 줄이기 */
 .hero { padding-top: 16px; }
-.hero-eyebrow { margin-bottom: 10px; }
+
 .catalog-section { padding-top: 28px; }
 
 /* 첫 화면: 글씨 옆 사진 1장 + 아래 베스트/신제품 */
