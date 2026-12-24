@@ -202,10 +202,10 @@
       <article class="detail-page">
         <div class="container">
           <div class="detail-topbar">
-            <button type="button" class="btn-outline" onclick="window.goBack()">← 전체목록</button>
+            <button type="button" class="btn-outline" onclick="window.goBack()">← All</button>
             <nav class="detail-nav">
-              <a class="btn-outline" href="${step(-1)}">‹ 이전</a>
-              <a class="btn-outline" href="${step(1)}">다음 ›</a>
+              <a class="btn-outline" href="${step(-1)}">‹ Prev</a>
+              <a class="btn-outline" href="${step(1)}">Next ›</a>
             </nav>
           </div>
 
@@ -214,7 +214,7 @@
               <div class="detail-image-frame" id="detailZoomTrigger" role="button" tabindex="0" aria-label="제품 사진 크게 보기">
                 <img id="detailMainImg" src="${escapeHtml(product.image)}" alt="제품 ${escapeHtml(product.number)}" />
               </div>
-              <button type="button" class="zoom-hint" onclick="document.getElementById('detailZoomTrigger').click()">클릭하여 크게 보기 ↗</button>
+              <button type="button" class="zoom-hint" onclick="document.getElementById('detailZoomTrigger').click()" >크게보기+</button>
               ${(product.images && product.images.length > 1) ? `
               <div class="detail-thumbs" role="group" aria-label="제품 사진 목록">
                 ${product.images.map((src, i) => `
@@ -249,7 +249,7 @@
           <section class="related-section">
             <div class="related-header">
               <h2>BEST &amp; NEW</h2>
-              <a href="#/" class="header-link">전체 ${products.length}종 보기 →</a>
+              <a href="#/" class="header-link">View All ${products.length} →</a>
             </div>
             <div class="related-grid">
               ${relatedProducts.map((p) => renderProductCard(p)).join('')}

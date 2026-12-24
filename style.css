@@ -891,3 +891,5 @@ img {
 }
 .hero-eyebrow { margin-bottom: 10px; }
 .hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--ink-muted); }
+
+.zoom-hint { padding: 7px 14px; font-size: 13px; border: 1px solid var(--border-strong); }
