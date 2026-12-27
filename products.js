@@ -34,9 +34,9 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품 크기', value: '확인 중' },
-      { label: '악세사리 사이즈', value: '확인 중' },
-      { label: '원단 소재', value: '확인 중' },
+      { label: '제품 크기', value: '20cm × 30cm' },
+      { label: '악세사리 사이즈', value: '스프링 클립 100mm' },
+      { label: '원단 소재', value: '폴리 100%' },
     ],
     care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
