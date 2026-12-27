@@ -417,5 +417,17 @@ window.PRODUCTS = [
       { label: '원단 소재', value: '확인 중' },
     ],
     care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
+  },
+  {
+    id: 'item-21',
+    number: '21',
+    name: '',
+    enName: '',
+    tagline: '',
+    image: 'product-21.jpeg',
+    images: ['product-21.jpeg'],
+    finishes: [],
+    specs: [],
+    care: ''
   }
 ];
