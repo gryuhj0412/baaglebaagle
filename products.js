@@ -427,7 +427,43 @@ window.PRODUCTS = [
     image: 'product-21.jpeg',
     images: ['product-21.jpeg'],
     finishes: [],
-    specs: [],
-    care: ''
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '제품 크기', value: '20cm × 30cm' },
+      { label: '원단 소재', value: '폴리 100%' },
+    ],
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
+  },
+  {
+    id: 'item-22',
+    number: '22',
+    name: '',
+    enName: '',
+    tagline: '',
+    image: 'product-22.jpeg',
+    images: ['product-22.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '제품 크기', value: '20cm × 30cm' },
+      { label: '원단 소재', value: '폴리 100%' },
+    ],
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
+  },
+  {
+    id: 'item-23',
+    number: '23',
+    name: '',
+    enName: '',
+    tagline: '',
+    image: 'product-23.jpeg',
+    images: ['product-23.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '제품 크기', value: '20cm × 30cm' },
+      { label: '원단 소재', value: '폴리 100%' },
+    ],
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   }
 ];
