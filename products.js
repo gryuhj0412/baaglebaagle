@@ -13,7 +13,7 @@ window.HERO_SLIDES = [
 ];
 
 // 첫 화면에 보여줄 제품 번호 (원하는 번호로 바꿔 주세요)
-window.FEATURED = ['09', '07', '01', '20', '19', '18', '17', '16'];
+window.FEATURED = ['09', '07', '01', '03', '11', '05', '20', '19'];
 
 window.PRODUCTS = [
   {
@@ -81,9 +81,9 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품 크기', value: '확인 중' },
+      { label: '제품 크기', value: '20cm × 25cm' },
       { label: '악세사리 사이즈', value: '확인 중' },
-      { label: '원단 소재', value: '확인 중' },
+      { label: '원단 소재', value: '폴리 100%' },
     ],
     care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
@@ -129,9 +129,9 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품 크기', value: '확인 중' },
+      { label: '제품 크기', value: '20cm × 25cm' },
       { label: '악세사리 사이즈', value: '확인 중' },
-      { label: '원단 소재', value: '확인 중' },
+      { label: '원단 소재', value: '폴리 100%' },
     ],
     care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
@@ -259,9 +259,9 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품 크기', value: '확인 중' },
+      { label: '제품 크기', value: '20cm × 25cm' },
       { label: '악세사리 사이즈', value: '확인 중' },
-      { label: '원단 소재', value: '확인 중' },
+      { label: '원단 소재', value: '폴리 100%' },
     ],
     care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
