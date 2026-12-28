@@ -455,3 +455,25 @@ window.PRODUCTS = [
     care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   }
 ];
+
+// 상세 사진: detailImages = 설명 밑에 표시, images = 메인 사진 뒤에 넘겨 보기
+window.PRODUCTS.find((p) => p.number === '21').detailImages = ['detail-1.jpeg', 'detail-2.jpeg', 'detail-3.jpeg'];
+window.PRODUCTS.find((p) => p.number === '22').images = ['product-22.jpeg', 'detail-1.jpeg', 'detail-2.jpeg', 'detail-3.jpeg'];
+
+window.PRODUCTS.push(...['23', '24'].map((n) => {
+  const base = window.PRODUCTS.find((p) => p.number === '22');
+  return {
+    ...base,
+    id: `product-${n}`,
+    number: n,
+    image: `product-${n}.jpeg`,
+    images: [`product-${n}.jpeg`],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '제품 크기', value: '20cm × 25cm' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '폴리 100%' }
+    ]
+  };
+}));
+window.FEATURED = ['09', '07', '01', '23', '24', '11', '05', '20'];

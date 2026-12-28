@@ -913,3 +913,7 @@ img {
 .card-media, .detail-image-frame { aspect-ratio: auto; height: auto; }
 .card-media img, .detail-image-frame img { display: block; width: 100%; height: auto; }
 .product-card, .pick { align-self: start; }
+
+/* 설명 밑 상세 사진 */
+.detail-extra { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+.detail-extra img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }

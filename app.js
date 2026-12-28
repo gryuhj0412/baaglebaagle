@@ -241,6 +241,10 @@
                 <h2 class="detail-block-title">Made In Korea</h2>
                 <div class="care-box">${escapeHtml(product.care)}</div>
               </div>
+              ${(product.detailImages || []).length ? `
+              <div class="detail-extra">
+                ${product.detailImages.map((src) => `<img src="${escapeHtml(src)}" alt="제품 ${escapeHtml(product.number)} 상세 사진" loading="lazy" />`).join('')}
+              </div>` : ''}
             </div>
           </div>
 
