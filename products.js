@@ -13,11 +13,15 @@ window.HERO_SLIDES = [
 ];
 
 // 첫 화면에 보여줄 제품 번호 (원하는 번호로 바꿔 주세요)
-window.FEATURED = ['04', '06', '02', '01', '03', '05', '07', '20'];
+window.FEATURED = ["02","04","01","06","07","03","05","20"];
+
+// 첫 화면 BEST 6개 · NEW 6개 (번호만 바꾸면 됩니다)
+window.BEST = ["02","04","01","14","16","08"];
+window.NEW = ["06","07","03","05","20","19"];
 
 window.PRODUCTS = [
   {
-    "id": "dot-tail-ribbon",
+    "id": "long-tail-ribbon",
     "number": "01",
     "name": "",
     "enName": "",
@@ -25,37 +29,6 @@ window.PRODUCTS = [
     "image": "product-01.jpeg",
     "images": [
       "product-01.jpeg"
-    ],
-    "finishes": [],
-    "specs": [
-      {
-        "label": "원산지",
-        "value": "한국"
-      },
-      {
-        "label": "제품 크기",
-        "value": "20cm × 30cm"
-      },
-      {
-        "label": "악세사리 사이즈",
-        "value": "확인 중"
-      },
-      {
-        "label": "원단 소재",
-        "value": "폴리 100%"
-      }
-    ],
-    "care": "바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다."
-  },
-  {
-    "id": "long-tail-ribbon",
-    "number": "02",
-    "name": "",
-    "enName": "",
-    "tagline": "",
-    "image": "product-02.jpeg",
-    "images": [
-      "product-02.jpeg"
     ],
     "finishCols": 4,
     "finishes": [
@@ -101,45 +74,14 @@ window.PRODUCTS = [
     "care": "바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다."
   },
   {
-    "id": "leopard-organza-ribbon",
-    "number": "03",
-    "name": "",
-    "enName": "",
-    "tagline": "",
-    "image": "product-03.jpeg",
-    "images": [
-      "product-03.jpeg"
-    ],
-    "finishes": [],
-    "specs": [
-      {
-        "label": "원산지",
-        "value": "한국"
-      },
-      {
-        "label": "제품 크기",
-        "value": "20cm × 30cm"
-      },
-      {
-        "label": "악세사리 사이즈",
-        "value": "확인 중"
-      },
-      {
-        "label": "원단 소재",
-        "value": "폴리 100%"
-      }
-    ],
-    "care": "바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다."
-  },
-  {
     "id": "chiffon-curl-ribbon",
-    "number": "04",
+    "number": "02",
     "name": "",
     "enName": "",
     "tagline": "",
-    "image": "product-04.jpeg",
+    "image": "product-02.jpeg",
     "images": [
-      "product-04.jpeg"
+      "product-02.jpeg"
     ],
     "finishCols": 2,
     "finishes": [
@@ -186,13 +128,13 @@ window.PRODUCTS = [
   },
   {
     "id": "satin-layer-ribbon",
-    "number": "05",
+    "number": "03",
     "name": "",
     "enName": "",
     "tagline": "",
-    "image": "product-05.jpeg",
+    "image": "product-03.jpeg",
     "images": [
-      "product-05.jpeg"
+      "product-03.jpeg"
     ],
     "finishCols": 3,
     "finishes": [
@@ -239,13 +181,13 @@ window.PRODUCTS = [
   },
   {
     "id": "satin-curl-ribbon",
-    "number": "06",
+    "number": "04",
     "name": "",
     "enName": "",
     "tagline": "",
-    "image": "product-06.jpeg",
+    "image": "product-04.jpeg",
     "images": [
-      "product-06.jpeg"
+      "product-04.jpeg"
     ],
     "finishCols": 3,
     "finishes": [
@@ -292,13 +234,13 @@ window.PRODUCTS = [
   },
   {
     "id": "chiffon-tail-ribbon",
-    "number": "07",
+    "number": "05",
     "name": "",
     "enName": "",
     "tagline": "",
-    "image": "product-07.jpeg",
+    "image": "product-05.jpeg",
     "images": [
-      "product-07.jpeg"
+      "product-05.jpeg"
     ],
     "finishCols": 3,
     "finishes": [
@@ -323,6 +265,68 @@ window.PRODUCTS = [
         "hex": "#F0AE3A"
       }
     ],
+    "specs": [
+      {
+        "label": "원산지",
+        "value": "한국"
+      },
+      {
+        "label": "제품 크기",
+        "value": "20cm × 30cm"
+      },
+      {
+        "label": "악세사리 사이즈",
+        "value": "확인 중"
+      },
+      {
+        "label": "원단 소재",
+        "value": "폴리 100%"
+      }
+    ],
+    "care": "바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다."
+  },
+  {
+    "id": "dot-tail-ribbon",
+    "number": "06",
+    "name": "",
+    "enName": "",
+    "tagline": "",
+    "image": "product-06.jpeg",
+    "images": [
+      "product-06.jpeg"
+    ],
+    "finishes": [],
+    "specs": [
+      {
+        "label": "원산지",
+        "value": "한국"
+      },
+      {
+        "label": "제품 크기",
+        "value": "20cm × 30cm"
+      },
+      {
+        "label": "악세사리 사이즈",
+        "value": "확인 중"
+      },
+      {
+        "label": "원단 소재",
+        "value": "폴리 100%"
+      }
+    ],
+    "care": "바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다."
+  },
+  {
+    "id": "leopard-organza-ribbon",
+    "number": "07",
+    "name": "",
+    "enName": "",
+    "tagline": "",
+    "image": "product-07.jpeg",
+    "images": [
+      "product-07.jpeg"
+    ],
+    "finishes": [],
     "specs": [
       {
         "label": "원산지",

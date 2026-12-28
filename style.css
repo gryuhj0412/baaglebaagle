@@ -917,3 +917,6 @@ img {
 /* 설명 밑 상세 사진 */
 .detail-extra { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
 .detail-extra img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+
+/* 첫 화면 BEST / NEW 구분 */
+.picks + .picks-title { margin-top: 32px; }

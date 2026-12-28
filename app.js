@@ -71,14 +71,16 @@
           ${slider('hero-photo', '소개 사진', heroSlidesHtml)}
         </div>
         <div class="container">
-          <h2 class="picks-title">BEST &amp; NEW</h2>
-          ${slider('picks', 'BEST & NEW', featuredHtml)}
+          ${['BEST', 'NEW'].map((key) => `
+            <h2 class="picks-title">${key}</h2>
+            ${slider('picks', key, (window[key] || []).map((n) => products.find((p) => p.number === n)).filter(Boolean).map((p) => `<div class="pick">${renderProductCard(p)}</div>`).join(''))}`).join('')}
         </div>
       </section>
 
       <section class="catalog-section" id="catalogSection">
         <div class="container">
 
+          <h2 class="picks-title">All</h2>
           <div id="catalogGridContainer">${gridHtml}</div>
         </div>
       </section>
@@ -104,7 +106,7 @@
     const dots = document.createElement('div');
     dots.className = 'slider-dots';
     slider.appendChild(dots);
-    const pages = () => Math.max(1, Math.ceil((track.scrollWidth - 2) / (track.clientWidth || 1)));
+    const pages = () => Math.max(1, Math.ceil((track.scrollWidth - 24) / (track.clientWidth || 1)));
     const current = () => {
       const max = track.scrollWidth - track.clientWidth;
       return max > 0 ? Math.round((track.scrollLeft / max) * (dots.children.length - 1)) : 0;
