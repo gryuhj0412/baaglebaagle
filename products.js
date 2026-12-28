@@ -13,7 +13,7 @@ window.HERO_SLIDES = [
 ];
 
 // 첫 화면에 보여줄 제품 번호 (원하는 번호로 바꿔 주세요)
-window.FEATURED = ['09', '07', '01', '18', '03', '11', '05', '20'];
+window.FEATURED = ['09', '07', '01', '18', '11', '03', '05', '20'];
 
 window.PRODUCTS = [
   {
@@ -81,7 +81,7 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품 크기', value: '20cm × 25cm' },
+      { label: '제품 크기', value: '20cm × 30cm' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '폴리 100%' },
     ],
@@ -129,7 +129,7 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품 크기', value: '20cm × 25cm' },
+      { label: '제품 크기', value: '20cm × 30cm' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '폴리 100%' },
     ],
@@ -177,7 +177,7 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품 크기', value: '20cm × 25cm' },
+      { label: '제품 크기', value: '20cm × 30cm' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '폴리 100%' },
     ],
@@ -225,7 +225,7 @@ window.PRODUCTS = [
     ],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품 크기', value: '20cm × 25cm' },
+      { label: '제품 크기', value: '20cm × 30cm' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '폴리 100%' },
     ],
@@ -259,7 +259,7 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품 크기', value: '20cm × 25cm' },
+      { label: '제품 크기', value: '20cm × 30cm' },
       { label: '악세사리 사이즈', value: '확인 중' },
       { label: '원단 소재', value: '폴리 100%' },
     ],
@@ -378,9 +378,9 @@ window.PRODUCTS = [
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
-      { label: '제품 크기', value: '확인 중' },
+      { label: '제품 크기', value: '20cm × 30cm' },
       { label: '악세사리 사이즈', value: '확인 중' },
-      { label: '원단 소재', value: '확인 중' },
+      { label: '원단 소재', value: '폴리 100%' },
     ],
     care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   },
@@ -417,63 +417,16 @@ window.PRODUCTS = [
       { label: '원단 소재', value: '확인 중' },
     ],
     care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
-  },
-
-  {
-    id: 'product-21',
-    number: '21',
-    name: '',
-    enName: '',
-    tagline: '',
-    image: 'product-21.jpeg',
-    images: ['product-21.jpeg'],
-    finishes: [],
-    specs: [
-      { label: '원산지', value: '한국' },
-      { label: '제품 크기', value: '확인 중' },
-      { label: '악세사리 사이즈', value: '확인 중' },
-      { label: '원단 소재', value: '확인 중' },
-    ],
-    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
-  },
-
-  {
-    id: 'product-22',
-    number: '22',
-    name: '',
-    enName: '',
-    tagline: '',
-    image: 'product-22.jpeg',
-    images: ['product-22.jpeg'],
-    finishes: [],
-    specs: [
-      { label: '원산지', value: '한국' },
-      { label: '제품 크기', value: '확인 중' },
-      { label: '악세사리 사이즈', value: '확인 중' },
-      { label: '원단 소재', value: '확인 중' },
-    ],
-    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
   }
+
+
 ];
 
-// 상세 사진: detailImages = 설명 밑에 표시, images = 메인 사진 뒤에 넘겨 보기
-window.PRODUCTS.find((p) => p.number === '21').detailImages = ['detail-1.jpeg', 'detail-2.jpeg', 'detail-3.jpeg'];
-window.PRODUCTS.find((p) => p.number === '22').images = ['product-22.jpeg', 'detail-1.jpeg', 'detail-2.jpeg', 'detail-3.jpeg'];
-
-window.PRODUCTS.push(...['23', '24'].map((n) => {
-  const base = window.PRODUCTS.find((p) => p.number === '22');
-  return {
-    ...base,
-    id: `product-${n}`,
-    number: n,
-    image: `product-${n}.jpeg`,
-    images: [`product-${n}.jpeg`],
-    specs: [
-      { label: '원산지', value: '한국' },
-      { label: '제품 크기', value: '20cm × 25cm' },
-      { label: '악세사리 사이즈', value: '확인 중' },
-      { label: '원단 소재', value: '폴리 100%' }
-    ]
-  };
-}));
-window.FEATURED = ['09', '07', '01', '23', '24', '11', '05', '20'];
+window.PRODUCTS.push(...['21', '22', '23', '24', '25', '26', '27'].map((n) => ({
+  ...window.PRODUCTS.find((p) => p.number === '18'),
+  id: `product-${n}`,
+  number: n,
+  image: `product-${n}.jpeg`,
+  images: [`product-${n}.jpeg`]
+})));
+window.FEATURED = ['09', '07', '01', '21', '23', '25', '27', '20'];
