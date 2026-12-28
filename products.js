@@ -13,7 +13,7 @@ window.HERO_SLIDES = [
 ];
 
 // 첫 화면에 보여줄 제품 번호 (원하는 번호로 바꿔 주세요)
-window.FEATURED = ['09', '07', '01', '03', '11', '05', '20', '19'];
+window.FEATURED = ['09', '07', '01', '18', '03', '11', '05', '20'];
 
 window.PRODUCTS = [
   {
@@ -409,6 +409,42 @@ window.PRODUCTS = [
     tagline: '',
     image: 'product-20.jpeg',
     images: ['product-20.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '제품 크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
+    ],
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
+  },
+
+  {
+    id: 'product-21',
+    number: '21',
+    name: '',
+    enName: '',
+    tagline: '',
+    image: 'product-21.jpeg',
+    images: ['product-21.jpeg'],
+    finishes: [],
+    specs: [
+      { label: '원산지', value: '한국' },
+      { label: '제품 크기', value: '확인 중' },
+      { label: '악세사리 사이즈', value: '확인 중' },
+      { label: '원단 소재', value: '확인 중' },
+    ],
+    care: '바글바글 제품은 원단부터 부자재까지 모두 한국산을 사용해 생산합니다.'
+  },
+
+  {
+    id: 'product-22',
+    number: '22',
+    name: '',
+    enName: '',
+    tagline: '',
+    image: 'product-22.jpeg',
+    images: ['product-22.jpeg'],
     finishes: [],
     specs: [
       { label: '원산지', value: '한국' },
