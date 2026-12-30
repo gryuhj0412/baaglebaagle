@@ -9,7 +9,15 @@ window.HERO_SLIDES = [
   'hero-02.jpeg',
   'hero-03.jpeg',
   'hero-04.jpeg',
-  'hero-05.jpeg'
+  'hero-05.jpeg',
+  'hero-06.jpeg',
+  'hero-07.jpeg',
+  'hero-08.jpeg',
+  'hero-09.jpeg',
+  'hero-10.jpeg',
+  'hero-11.jpeg',
+  'hero-12.jpeg',
+  'hero-13.jpeg'
 ];
 
 // 첫 화면에 보여줄 제품 번호 (원하는 번호로 바꿔 주세요)
