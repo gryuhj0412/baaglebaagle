@@ -922,4 +922,4 @@ img {
 .picks + .picks-title { margin-top: 32px; }
 
 /* 상세 페이지 버튼 모서리를 제품 사진과 같게 */
-.detail-topbar .btn-outline, .related-header .header-link, .zoom-hint { border-radius: var(--radius-lg); }
+.detail-topbar .btn-outline, .related-header .header-link, .zoom-hint { border-radius: var(--radius-md); }
