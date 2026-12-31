@@ -81,12 +81,62 @@
         <div class="container">
 
           <h2 class="picks-title">All</h2>
+          <p class="download-row"><button type="button" class="btn-outline" id="downloadAll">사진 전체 다운받기</button></p>
           <div id="catalogGridContainer">${gridHtml}</div>
         </div>
       </section>
     `;
 
     bindSliders();
+    bindDownload();
+  }
+
+  // 제품 사진 전체를 ZIP 파일 하나로 받기
+  function bindDownload() {
+    const button = appEl.querySelector('#downloadAll');
+    const label = button.textContent;
+    const loadZip = () => window.JSZip ? Promise.resolve() : new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+      script.onload = resolve;
+      script.onerror = () => { script.remove(); reject(new Error('jszip')); };
+      document.head.appendChild(script);
+    });
+
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      try {
+        await loadZip();
+        const zip = new window.JSZip();
+        const files = [...new Set(products.flatMap((p) => p.images || [p.image]).filter(Boolean))];
+        let done = 0;
+        let saved = 0;
+        for (const src of files) {
+          button.textContent = `준비 중… ${++done}/${files.length}`;
+          try {
+            const res = await fetch(src, { cache: 'no-cache' });
+            const blob = res.ok ? await res.blob() : null;
+            if (!blob || !blob.type.startsWith('image/')) continue;
+            zip.file(src.split('/').pop(), blob);
+            saved++;
+          } catch (e) { /* 없는 사진은 건너뜀 */ }
+        }
+        if (!saved) throw new Error('no images');
+        const url = URL.createObjectURL(await zip.generateAsync({ type: 'blob' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'baaglebaagle-photos.zip';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        if (saved < files.length) alert(`${files.length}장 중 ${saved}장만 담았습니다.`);
+      } catch (e) {
+        alert('다운로드에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+      }
+      button.disabled = false;
+      button.textContent = label;
+    });
   }
 
   // 화살표 버튼으로 넘기기 (휴대폰은 손가락으로 밀어도 됩니다)

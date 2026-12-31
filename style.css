@@ -923,3 +923,7 @@ img {
 
 /* 상세 페이지 버튼 모서리를 제품 사진과 같게 */
 .detail-topbar .btn-outline, .related-header .header-link, .zoom-hint { border-radius: var(--radius-lg); }
+
+/* 홈: 사진 전체 다운받기 버튼 */
+.download-row { text-align: center; margin: 0 0 16px; }
+.download-row .btn-outline { border-radius: var(--radius-lg); cursor: pointer; }
