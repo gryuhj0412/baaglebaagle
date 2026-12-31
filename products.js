@@ -227,7 +227,7 @@ window.PRODUCTS = [
       },
       {
         "label": "제품 크기",
-        "value": "20cm × 30cm"
+        "value": "20cm × 15cm"
       },
       {
         "label": "악세사리 사이즈",
